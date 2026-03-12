@@ -1,0 +1,57 @@
+<div class="login-wrapper">
+  <div class="glass-card login-card">
+    <div class="header">
+      <h1>Smart Classroom</h1>
+      <p class="text-muted">{{registerMode ? 'Create your account' : 'Sign in to your account'}}</p>
+    </div>
+
+    <div class="error-alert" *ngIf="errorMessage">
+      {{errorMessage}}
+    </div>
+
+    <form (ngSubmit)="registerMode ? register() : login()" #loginForm="ngForm">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" name="username" [(ngModel)]="model.username" placeholder="Enter username" required>
+      </div>
+
+      <div class="form-group" *ngIf="registerMode">
+        <label>Full Name</label>
+        <input type="text" name="fullName" [(ngModel)]="model.fullName" placeholder="Enter full name" required>
+      </div>
+
+      <div class="form-group" *ngIf="registerMode">
+        <label>Email</label>
+        <input type="email" name="email" [(ngModel)]="model.email" placeholder="Enter email" required>
+      </div>
+
+      <div class="form-group" *ngIf="registerMode">
+        <label>Role</label>
+        <select name="role" [(ngModel)]="model.role" required>
+          <option value="Student">Student</option>
+          <option value="Teacher">Teacher</option>
+        </select>
+      </div>
+
+      <div class="form-group" *ngIf="registerMode">
+        <label>{{model.role === 'Teacher' ? 'Subject' : 'Grade'}}</label>
+        <input type="text" name="details" [(ngModel)]="model.details" placeholder="Enter {{model.role === 'Teacher' ? 'Subject' : 'Grade'}}" required>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" [(ngModel)]="model.password" placeholder="••••••••" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100" [disabled]="!loginForm.valid">
+        {{registerMode ? 'Sign Up' : 'Sign In'}}
+      </button>
+
+      <div class="text-center" style="margin-top: 20px;">
+        <a href="javascript:void(0)" (click)="toggleRegisterMode()" style="color: var(--primary-color); text-decoration: none;">
+          {{registerMode ? 'Already have an account? Sign in' : "Don't have an account? Sign up"}}
+        </a>
+      </div>
+    </form>
+  </div>
+</div>

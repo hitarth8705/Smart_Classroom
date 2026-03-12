@@ -1,0 +1,35 @@
+<div class="container">
+  <div class="header">
+    <h1>Announcements</h1>
+    <button *ngIf="userRole === 'Teacher'" class="btn btn-primary" (click)="showForm = !showForm">
+      {{showForm ? 'Cancel' : 'Post Announcement'}}
+    </button>
+  </div>
+
+  <div *ngIf="showForm" class="glass-card form-section">
+    <h2>New Announcement</h2>
+    <form (ngSubmit)="postAnnouncement()">
+      <div class="form-group">
+        <label>Title</label>
+        <input type="text" name="title" [(ngModel)]="newAnnouncement.title" required>
+      </div>
+      <div class="form-group">
+        <label>Content</label>
+        <textarea name="content" [(ngModel)]="newAnnouncement.content" rows="4" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Post Now</button>
+    </form>
+  </div>
+
+  <div class="announcements-list">
+    <div class="glass-card announcement-item" *ngFor="let item of announcements">
+      <h3>{{item.title}}</h3>
+      <p>{{item.content}}</p>
+      <div class="footer" style="display: flex; justify-content: space-between;">
+        <span class="author text-muted"><small>Posted by: {{item.createdBy}}</small></span>
+        <span class="date">{{item.createdAt | date:'medium'}}</span>
+      </div>
+    </div>
+    <div *ngIf="announcements.length === 0" class="empty">No announcements yet.</div>
+  </div>
+</div>

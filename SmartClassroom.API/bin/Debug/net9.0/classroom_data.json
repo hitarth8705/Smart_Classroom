@@ -1,0 +1,146 @@
+{
+  "Users": [
+    {
+      "Username": "teacher",
+      "PasswordHash": "$2a$11$kGY3m4bskFUVjvUhOLdcbu5o/0sppHAM1mScm9K6EYIG7Ezek5Qam",
+      "Role": 2,
+      "FullName": "John Doe",
+      "Email": "teacher@school.com",
+      "Id": 1
+    },
+    {
+      "Username": "student",
+      "PasswordHash": "$2a$11$woOd06XJoN5czmgofteJ1OAxJiAkB0CB41XngroS6ohbFiS/qBRo2",
+      "Role": 1,
+      "FullName": "Jane Smith",
+      "Email": "student@school.com",
+      "Id": 2
+    },
+    {
+      "Username": "hitar",
+      "PasswordHash": "$2a$11$xbe0iIx1LhnM9SN.fH/9HuQ4F1w1wkPhSRdCMwjs8AiyY579e0/mm",
+      "Role": 1,
+      "FullName": "Hitarth Doshi ",
+      "Email": "hitarth.82005@gmail.com",
+      "Id": 3
+    },
+    {
+      "Username": "1233",
+      "PasswordHash": "$2a$11$7r/ushnvvOiQd3wcyn8xVu8F6BNmLcX3k1JvTv4TXXP5JVqoEFG56",
+      "Role": 2,
+      "FullName": "124",
+      "Email": "user@example.com",
+      "Id": 4
+    }
+  ],
+  "Students": [
+    {
+      "UserId": 2,
+      "Grade": "10th Grade",
+      "Id": 1
+    },
+    {
+      "UserId": 3,
+      "Grade": "10th",
+      "Id": 2
+    }
+  ],
+  "Teachers": [
+    {
+      "UserId": 1,
+      "Subject": "Mathematics",
+      "Id": 1
+    },
+    {
+      "UserId": 4,
+      "Subject": "shfh",
+      "Id": 2
+    }
+  ],
+  "Assignments": [
+    {
+      "Title": "abc",
+      "Description": "abcfbs",
+      "DueDate": "2026-03-27T22:44:00",
+      "TeacherId": 1,
+      "CreatedAt": "2026-03-11T17:14:38.4544976Z",
+      "Id": 1
+    },
+    {
+      "Title": "dhiraj",
+      "Description": "dhiraj",
+      "DueDate": "2026-04-01T23:41:00",
+      "TeacherId": 2,
+      "CreatedAt": "2026-03-11T18:11:43.3631687Z",
+      "Id": 2
+    }
+  ],
+  "Announcements": [
+    {
+      "Title": "bxmx",
+      "Content": "xnb;n",
+      "TeacherId": 2,
+      "CreatedAt": "2026-03-11T17:34:51.6204735Z",
+      "Id": 1
+    },
+    {
+      "Title": "",
+      "Content": "",
+      "TeacherId": 2,
+      "CreatedAt": "2026-03-11T17:34:52.9983541Z",
+      "Id": 2
+    }
+  ],
+  "Attendances": [
+    {
+      "StudentId": 1,
+      "Date": "2026-03-11T00:00:00",
+      "IsPresent": true,
+      "MarkedById": 1,
+      "Id": 1
+    },
+    {
+      "StudentId": 1,
+      "Date": "2026-03-11T00:00:00",
+      "IsPresent": true,
+      "MarkedById": 2,
+      "Id": 2
+    },
+    {
+      "StudentId": 2,
+      "Date": "2026-03-11T00:00:00",
+      "IsPresent": true,
+      "MarkedById": 2,
+      "Id": 3
+    },
+    {
+      "StudentId": 1,
+      "Date": "2026-03-11T00:00:00",
+      "IsPresent": true,
+      "MarkedById": 2,
+      "Id": 4
+    },
+    {
+      "StudentId": 2,
+      "Date": "2026-03-11T00:00:00",
+      "IsPresent": true,
+      "MarkedById": 2,
+      "Id": 5
+    },
+    {
+      "StudentId": 1,
+      "Date": "2026-03-11T00:00:00",
+      "IsPresent": true,
+      "MarkedById": 2,
+      "Id": 6
+    },
+    {
+      "StudentId": 2,
+      "Date": "2026-03-11T00:00:00",
+      "IsPresent": false,
+      "MarkedById": 2,
+      "Id": 7
+    }
+  ],
+  "Submissions": []
+}

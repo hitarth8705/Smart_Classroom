@@ -1,0 +1,17 @@
+D:\Dotnet-Indi\SmartClassroomSystem\SmartClassroom.Infrastructure\bin\Debug\net9.0\SmartClassroom.Infrastructure.deps.json
+D:\Dotnet-Indi\SmartClassroomSystem\SmartClassroom.Infrastructure\bin\Debug\net9.0\SmartClassroom.Infrastructure.runtimeconfig.json
+D:\Dotnet-Indi\SmartClassroomSystem\SmartClassroom.Infrastructure\bin\Debug\net9.0\SmartClassroom.Infrastructure.dll
+D:\Dotnet-Indi\SmartClassroomSystem\SmartClassroom.Infrastructure\bin\Debug\net9.0\SmartClassroom.Infrastructure.pdb
+D:\Dotnet-Indi\SmartClassroomSystem\SmartClassroom.Infrastructure\bin\Debug\net9.0\SmartClassroom.Core.dll
+D:\Dotnet-Indi\SmartClassroomSystem\SmartClassroom.Infrastructure\bin\Debug\net9.0\SmartClassroom.Core.pdb
+D:\Dotnet-Indi\SmartClassroomSystem\SmartClassroom.Infrastructure\obj\Debug\net9.0\SmartClassroom.Infrastructure.csproj.AssemblyReference.cache
+D:\Dotnet-Indi\SmartClassroomSystem\SmartClassroom.Infrastructure\obj\Debug\net9.0\SmartClassroom.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+D:\Dotnet-Indi\SmartClassroomSystem\SmartClassroom.Infrastructure\obj\Debug\net9.0\SmartClassroom.Infrastructure.AssemblyInfoInputs.cache
+D:\Dotnet-Indi\SmartClassroomSystem\SmartClassroom.Infrastructure\obj\Debug\net9.0\SmartClassroom.Infrastructure.AssemblyInfo.cs
+D:\Dotnet-Indi\SmartClassroomSystem\SmartClassroom.Infrastructure\obj\Debug\net9.0\SmartClassroom.Infrastructure.csproj.CoreCompileInputs.cache
+D:\Dotnet-Indi\SmartClassroomSystem\SmartClassroom.Infrastructure\obj\Debug\net9.0\SmartCla.462FD9D3.Up2Date
+D:\Dotnet-Indi\SmartClassroomSystem\SmartClassroom.Infrastructure\obj\Debug\net9.0\SmartClassroom.Infrastructure.dll
+D:\Dotnet-Indi\SmartClassroomSystem\SmartClassroom.Infrastructure\obj\Debug\net9.0\refint\SmartClassroom.Infrastructure.dll
+D:\Dotnet-Indi\SmartClassroomSystem\SmartClassroom.Infrastructure\obj\Debug\net9.0\SmartClassroom.Infrastructure.pdb
+D:\Dotnet-Indi\SmartClassroomSystem\SmartClassroom.Infrastructure\obj\Debug\net9.0\SmartClassroom.Infrastructure.genruntimeconfig.cache
+D:\Dotnet-Indi\SmartClassroomSystem\SmartClassroom.Infrastructure\obj\Debug\net9.0\ref\SmartClassroom.Infrastructure.dll

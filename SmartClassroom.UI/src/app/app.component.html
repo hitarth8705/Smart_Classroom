@@ -1,0 +1,25 @@
+<div *ngIf="authService.currentUser$ | async as user; else noAuth">
+  <nav class="sidebar">
+    <div class="logo">SmartClass</div>
+    <div class="user-info">
+      <div class="avatar">{{user.fullName[0]}}</div>
+      <div class="name">{{user.fullName}}</div>
+      <div class="role text-muted">{{user.role}}</div>
+    </div>
+    <ul class="nav-links">
+      <li><a routerLink="/dashboard" routerLinkActive="active">Dashboard</a></li>
+      <li><a routerLink="/assignments" routerLinkActive="active">Assignments</a></li>
+      <li><a routerLink="/announcements" routerLinkActive="active">Announcements</a></li>
+      <li><a routerLink="/attendance" routerLinkActive="active">Attendance</a></li>
+      <li *ngIf="user.role === 'Teacher'"><a routerLink="/students" routerLinkActive="active">Students</a></li>
+    </ul>
+    <button (click)="logout()" class="btn btn-logout">Logout</button>
+  </nav>
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>
+
+<ng-template #noAuth>
+  <router-outlet></router-outlet>
+</ng-template>

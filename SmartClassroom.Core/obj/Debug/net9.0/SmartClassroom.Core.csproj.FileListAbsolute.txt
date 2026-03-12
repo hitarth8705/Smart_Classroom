@@ -1,0 +1,11 @@
+D:\Dotnet-Indi\SmartClassroomSystem\SmartClassroom.Core\bin\Debug\net9.0\SmartClassroom.Core.deps.json
+D:\Dotnet-Indi\SmartClassroomSystem\SmartClassroom.Core\bin\Debug\net9.0\SmartClassroom.Core.dll
+D:\Dotnet-Indi\SmartClassroomSystem\SmartClassroom.Core\bin\Debug\net9.0\SmartClassroom.Core.pdb
+D:\Dotnet-Indi\SmartClassroomSystem\SmartClassroom.Core\obj\Debug\net9.0\SmartClassroom.Core.GeneratedMSBuildEditorConfig.editorconfig
+D:\Dotnet-Indi\SmartClassroomSystem\SmartClassroom.Core\obj\Debug\net9.0\SmartClassroom.Core.AssemblyInfoInputs.cache
+D:\Dotnet-Indi\SmartClassroomSystem\SmartClassroom.Core\obj\Debug\net9.0\SmartClassroom.Core.AssemblyInfo.cs
+D:\Dotnet-Indi\SmartClassroomSystem\SmartClassroom.Core\obj\Debug\net9.0\SmartClassroom.Core.csproj.CoreCompileInputs.cache
+D:\Dotnet-Indi\SmartClassroomSystem\SmartClassroom.Core\obj\Debug\net9.0\SmartClassroom.Core.dll
+D:\Dotnet-Indi\SmartClassroomSystem\SmartClassroom.Core\obj\Debug\net9.0\refint\SmartClassroom.Core.dll
+D:\Dotnet-Indi\SmartClassroomSystem\SmartClassroom.Core\obj\Debug\net9.0\SmartClassroom.Core.pdb
+D:\Dotnet-Indi\SmartClassroomSystem\SmartClassroom.Core\obj\Debug\net9.0\ref\SmartClassroom.Core.dll
