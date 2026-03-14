@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ClassroomService } from '../../services/classroom';
 import { Announcement, Assignment } from '../../models/classroom-models';
@@ -14,21 +14,21 @@ import { RouterLink } from '@angular/router';
   styleUrl: './dashboard.css'
 })
 export class DashboardComponent implements OnInit {
-  announcements: Announcement[] = [];
-  assignments: Assignment[] = [];
-  userRole: string = '';
+  announcements = signal<Announcement[]>([]);
+  assignments = signal<Assignment[]>([]);
+  userRole = signal<string>('');
 
-  constructor(private classroomService: ClassroomService, private authService: AuthService) {}
+  constructor(private classroomService: ClassroomService, private authService: AuthService) { }
 
   ngOnInit(): void {
     this.authService.currentUser$.subscribe(user => {
-      this.userRole = user?.role || '';
+      this.userRole.set(user?.role || '');
     });
     this.loadData();
   }
 
   loadData() {
-    this.classroomService.getAnnouncements().subscribe(data => this.announcements = data.slice(0, 3));
-    this.classroomService.getAssignments().subscribe(data => this.assignments = data.slice(0, 3));
+    this.classroomService.getAnnouncements().subscribe(data => this.announcements.set(data.slice(0, 3)));
+    this.classroomService.getAssignments().subscribe(data => this.assignments.set(data.slice(0, 3)));
   }
 }

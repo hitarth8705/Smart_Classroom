@@ -11,12 +11,12 @@
         <a routerLink="/announcements" class="view-all">View All</a>
       </div>
       <div class="item-list">
-        <div class="item" *ngFor="let item of announcements">
+        <div class="item" *ngFor="let item of announcements()">
           <h3>{{item.title}}</h3>
           <p>{{item.content | slice:0:100}}...</p>
           <span class="date">{{item.createdAt | date}}</span>
         </div>
-        <div *ngIf="announcements.length === 0" class="empty">No recent announcements.</div>
+        <div *ngIf="announcements().length === 0" class="empty">No recent announcements.</div>
       </div>
     </div>
 
@@ -26,12 +26,12 @@
         <a routerLink="/assignments" class="view-all">View All</a>
       </div>
       <div class="item-list">
-        <div class="item" *ngFor="let item of assignments">
+        <div class="item" *ngFor="let item of assignments()">
           <h3>{{item.title}}</h3>
           <p>{{item.description | slice:0:100}}...</p>
           <span class="due">Due: {{item.dueDate | date}}</span>
         </div>
-        <div *ngIf="assignments.length === 0" class="empty">No pending assignments.</div>
+        <div *ngIf="assignments().length === 0" class="empty">No pending assignments.</div>
       </div>
     </div>
   </div>

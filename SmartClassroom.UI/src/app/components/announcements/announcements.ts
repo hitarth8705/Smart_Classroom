@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ClassroomService } from '../../services/classroom';
@@ -13,28 +13,28 @@ import { AuthService } from '../../services/auth';
   styleUrl: './announcements.css'
 })
 export class AnnouncementsComponent implements OnInit {
-  announcements: Announcement[] = [];
-  userRole: string = '';
+  announcements = signal<Announcement[]>([]);
+  userRole = signal<string>('');
   newAnnouncement: Announcement = { title: '', content: '' };
-  showForm = false;
+  showForm = signal<boolean>(false);
 
-  constructor(private classroomService: ClassroomService, private authService: AuthService) {}
+  constructor(private classroomService: ClassroomService, private authService: AuthService) { }
 
   ngOnInit(): void {
     this.authService.currentUser$.subscribe(user => {
-      this.userRole = user?.role || '';
+      this.userRole.set(user?.role || '');
     });
     this.loadAnnouncements();
   }
 
   loadAnnouncements() {
-    this.classroomService.getAnnouncements().subscribe(data => this.announcements = data.reverse());
+    this.classroomService.getAnnouncements().subscribe(data => this.announcements.set(data.reverse()));
   }
 
   postAnnouncement() {
     this.classroomService.createAnnouncement(this.newAnnouncement).subscribe(() => {
       this.loadAnnouncements();
-      this.showForm = false;
+      this.showForm.set(false);
       this.newAnnouncement = { title: '', content: '' };
     });
   }

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SmartClassroom.Core")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+591f10c0573d144307363bc6292b53767e4452dc")]
 [assembly: System.Reflection.AssemblyProductAttribute("SmartClassroom.Core")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SmartClassroom.Core")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Dotnet-Indi\\SmartClassroomSystem\\SmartClassroom.Infrastructure\\SmartClassroom.Infrastructure.csproj": {}
+    "D:\\Smart_Classroom\\SmartClassroomSystem\\SmartClassroom.Infrastructure\\SmartClassroom.Infrastructure.csproj": {}
   },
   "projects": {
-    "D:\\Dotnet-Indi\\SmartClassroomSystem\\SmartClassroom.Core\\SmartClassroom.Core.csproj": {
+    "D:\\Smart_Classroom\\SmartClassroomSystem\\SmartClassroom.Core\\SmartClassroom.Core.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Dotnet-Indi\\SmartClassroomSystem\\SmartClassroom.Core\\SmartClassroom.Core.csproj",
+        "projectUniqueName": "D:\\Smart_Classroom\\SmartClassroomSystem\\SmartClassroom.Core\\SmartClassroom.Core.csproj",
         "projectName": "SmartClassroom.Core",
-        "projectPath": "D:\\Dotnet-Indi\\SmartClassroomSystem\\SmartClassroom.Core\\SmartClassroom.Core.csproj",
+        "projectPath": "D:\\Smart_Classroom\\SmartClassroomSystem\\SmartClassroom.Core\\SmartClassroom.Core.csproj",
         "packagesPath": "C:\\Users\\hitar\\.nuget\\packages\\",
-        "outputPath": "D:\\Dotnet-Indi\\SmartClassroomSystem\\SmartClassroom.Core\\obj\\",
+        "outputPath": "D:\\Smart_Classroom\\SmartClassroomSystem\\SmartClassroom.Core\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -69,14 +69,14 @@
         }
       }
     },
-    "D:\\Dotnet-Indi\\SmartClassroomSystem\\SmartClassroom.Infrastructure\\SmartClassroom.Infrastructure.csproj": {
+    "D:\\Smart_Classroom\\SmartClassroomSystem\\SmartClassroom.Infrastructure\\SmartClassroom.Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Dotnet-Indi\\SmartClassroomSystem\\SmartClassroom.Infrastructure\\SmartClassroom.Infrastructure.csproj",
+        "projectUniqueName": "D:\\Smart_Classroom\\SmartClassroomSystem\\SmartClassroom.Infrastructure\\SmartClassroom.Infrastructure.csproj",
         "projectName": "SmartClassroom.Infrastructure",
-        "projectPath": "D:\\Dotnet-Indi\\SmartClassroomSystem\\SmartClassroom.Infrastructure\\SmartClassroom.Infrastructure.csproj",
+        "projectPath": "D:\\Smart_Classroom\\SmartClassroomSystem\\SmartClassroom.Infrastructure\\SmartClassroom.Infrastructure.csproj",
         "packagesPath": "C:\\Users\\hitar\\.nuget\\packages\\",
-        "outputPath": "D:\\Dotnet-Indi\\SmartClassroomSystem\\SmartClassroom.Infrastructure\\obj\\",
+        "outputPath": "D:\\Smart_Classroom\\SmartClassroomSystem\\SmartClassroom.Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -97,8 +97,8 @@
           "net9.0": {
             "targetAlias": "net9.0",
             "projectReferences": {
-              "D:\\Dotnet-Indi\\SmartClassroomSystem\\SmartClassroom.Core\\SmartClassroom.Core.csproj": {
-                "projectPath": "D:\\Dotnet-Indi\\SmartClassroomSystem\\SmartClassroom.Core\\SmartClassroom.Core.csproj"
+              "D:\\Smart_Classroom\\SmartClassroomSystem\\SmartClassroom.Core\\SmartClassroom.Core.csproj": {
+                "projectPath": "D:\\Smart_Classroom\\SmartClassroomSystem\\SmartClassroom.Core\\SmartClassroom.Core.csproj"
               }
             }
           }

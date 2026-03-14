@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ClassroomService } from '../../services/classroom';
 import { Attendance } from '../../models/classroom-models';
@@ -13,20 +13,20 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './attendance.css'
 })
 export class AttendanceComponent implements OnInit {
-  attendanceRecords: Attendance[] = [];
-  students: any[] = [];
-  userRole: string = '';
-  markingMode = false;
+  attendanceRecords = signal<Attendance[]>([]);
+  students = signal<any[]>([]);
+  userRole = signal<string>('');
+  markingMode = signal<boolean>(false);
   attendanceDate = new Date().toISOString().split('T')[0];
 
-  constructor(private classroomService: ClassroomService, private authService: AuthService) {}
+  constructor(private classroomService: ClassroomService, private authService: AuthService) { }
 
   ngOnInit(): void {
     this.authService.currentUser$.subscribe(user => {
-      this.userRole = user?.role || '';
-      if (this.userRole === 'Teacher') {
+      this.userRole.set(user?.role || '');
+      if (this.userRole() === 'Teacher') {
         this.classroomService.getStudents().subscribe(data => {
-          this.students = data.map(s => ({ ...s, isPresent: true }));
+          this.students.set(data.map(s => ({ ...s, isPresent: true })));
         });
       }
     });
@@ -34,11 +34,11 @@ export class AttendanceComponent implements OnInit {
   }
 
   loadAttendance() {
-    this.classroomService.getAttendance().subscribe(data => this.attendanceRecords = data);
+    this.classroomService.getAttendance().subscribe(data => this.attendanceRecords.set(data));
   }
 
   saveAttendance() {
-    const records: Attendance[] = this.students.map(s => ({
+    const records: Attendance[] = this.students().map(s => ({
       studentId: s.id,
       date: this.attendanceDate,
       isPresent: s.isPresent
@@ -46,7 +46,7 @@ export class AttendanceComponent implements OnInit {
 
     this.classroomService.markAttendance(records).subscribe(() => {
       alert('Attendance saved!');
-      this.markingMode = false;
+      this.markingMode.set(false);
       this.loadAttendance();
     });
   }

@@ -11,7 +11,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let student of students">
+        <tr *ngFor="let student of students()">
           <td class="name-cell">
             <div class="avatar-small">{{student.fullName ? student.fullName[0] : 'U'}}</div>
             {{student.fullName || 'Unknown Student'}}

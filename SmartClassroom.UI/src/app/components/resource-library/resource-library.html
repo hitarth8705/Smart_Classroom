@@ -1,0 +1,67 @@
+<div class="container">
+  <div class="header">
+    <h1>Resource Library</h1>
+    <button *ngIf="user()?.role === 'Teacher'" class="btn btn-primary" (click)="showAddModal = true">Add Resource</button>
+  </div>
+
+  <div class="resources-grid">
+    <div class="glass-card resource-item" *ngFor="let item of resources()">
+      <div class="resource-icon">
+        <span *ngIf="item.type === 'PDF'">📄</span>
+        <span *ngIf="item.type === 'Link'">🔗</span>
+        <span *ngIf="item.type !== 'PDF' && item.type !== 'Link'">📁</span>
+      </div>
+      <div class="resource-info">
+        <h3>{{item.title}}</h3>
+        <p class="text-muted">{{item.description}}</p>
+        <div class="resource-meta">
+          <span>{{item.subject}}</span>
+          <span>{{item.createdAt | date}}</span>
+        </div>
+      </div>
+      <div class="resource-actions">
+        <a [href]="item.url" target="_blank" class="btn btn-outline">Open</a>
+        <button *ngIf="user()?.role === 'Teacher'" class="btn btn-danger btn-sm" (click)="deleteResource(item.id!)">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="resources().length === 0" class="empty-state">
+    <p>No resources available yet.</p>
+  </div>
+</div>
+
+<!-- Add Resource Modal -->
+<div class="modal" *ngIf="showAddModal">
+  <div class="modal-content glass-card">
+    <h2>Add New Resource</h2>
+    <form (submit)="addResource(); $event.preventDefault()">
+      <div class="form-group">
+        <label>Title</label>
+        <input type="text" [(ngModel)]="newResource.title" name="title" required>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea [(ngModel)]="newResource.description" name="description"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Upload File (PDF/Document)</label>
+        <input type="file" (change)="onFileSelected($event)" accept=".pdf,.doc,.docx,.txt" class="file-input">
+      </div>
+      <div class="form-group">
+        <label>OR Paste External URL</label>
+        <input type="text" [(ngModel)]="newResource.url" name="url" [disabled]="selectedFile !== null" placeholder="https://...">
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <input type="text" [(ngModel)]="newResource.subject" name="subject" required>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" (click)="showAddModal = false">Cancel</button>
+        <button type="submit" class="btn btn-primary" [disabled]="isUploading()">
+          {{ isUploading() ? 'Uploading...' : 'Save Resource' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

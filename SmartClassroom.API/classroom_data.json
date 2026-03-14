@@ -73,6 +73,30 @@
       "TeacherId": 2,
       "CreatedAt": "2026-03-11T18:11:43.3631687Z",
       "Id": 2
+    },
+    {
+      "Title": "abc",
+      "Description": "hello",
+      "DueDate": "2026-03-14T21:46:00",
+      "TeacherId": 2,
+      "CreatedAt": "2026-03-14T12:13:16.7809607Z",
+      "Id": 3
+    },
+    {
+      "Title": "1233",
+      "Description": "1213\u0060",
+      "DueDate": "2026-12-12T12:12:00",
+      "TeacherId": 2,
+      "CreatedAt": "2026-03-14T12:45:53.0159586Z",
+      "Id": 4
+    },
+    {
+      "Title": "SGDG",
+      "Description": "NCN",
+      "DueDate": "2026-03-26T18:20:00",
+      "TeacherId": 2,
+      "CreatedAt": "2026-03-14T12:50:40.2734055Z",
+      "Id": 5
     }
   ],
   "Announcements": [
@@ -142,5 +166,128 @@
       "Id": 7
     }
   ],
-  "Submissions": []
+  "Submissions": [
+    {
+      "AssignmentId": 1,
+      "StudentId": 2,
+      "Content": "http://localhost:5006/uploads/5e2694c4-a11d-4e11-921e-7ac0836a2d7e_thematic-card.pdf",
+      "SubmittedAt": "2026-03-14T12:30:48.5791256Z",
+      "Grade": "A",
+      "Status": "Graded",
+      "Id": 1
+    },
+    {
+      "AssignmentId": 2,
+      "StudentId": 2,
+      "Content": "http://localhost:5006/uploads/77ec22c4-7c82-414d-93ca-02d6cd5869bf_thematic-card.pdf",
+      "SubmittedAt": "2026-03-14T12:38:02.6307159Z",
+      "Grade": "",
+      "Status": "Submitted",
+      "Id": 2
+    },
+    {
+      "AssignmentId": 3,
+      "StudentId": 2,
+      "Content": "http://localhost:5006/uploads/080f755d-4226-4699-8d8d-115ce0f2ad76_thematic-card.pdf",
+      "SubmittedAt": "2026-03-14T12:41:42.5660352Z",
+      "Grade": "",
+      "Status": "Submitted",
+      "Id": 3
+    },
+    {
+      "AssignmentId": 4,
+      "StudentId": 2,
+      "Content": "http://localhost:5006/uploads/6523016c-ff3b-450f-8de5-5a88d203c21e_Screenshot (310).png",
+      "SubmittedAt": "2026-03-14T12:46:19.7205421Z",
+      "Grade": "",
+      "Status": "Submitted",
+      "Id": 4
+    },
+    {
+      "AssignmentId": 5,
+      "StudentId": 2,
+      "Content": "http://localhost:5006/uploads/15f73af9-54f6-4e64-a6c5-886be99cafa6_creatorcarousel.com_dashboard.png",
+      "SubmittedAt": "2026-03-14T12:51:00.2511426Z",
+      "Grade": "",
+      "Status": "Submitted",
+      "Id": 5
+    }
+  ],
+  "Resources": [
+    {
+      "Title": "dotnet ",
+      "Description": "dotnet",
+      "Url": "http://localhost:5006/uploads/5a80a049-d80d-4d03-9944-1bf9bd2ccd62_T4_Dot Net_PB.pdf",
+      "Type": "PDF",
+      "Subject": "dotnet",
+      "TeacherId": 2,
+      "CreatedAt": "2026-03-14T12:23:51.8827664Z",
+      "Id": 1
+    }
+  ],
+  "Notifications": [
+    {
+      "UserId": 3,
+      "Title": "Assignment Graded",
+      "Message": "Great news! Your assignment has been graded. You received: ",
+      "IsRead": true,
+      "Type": "GradeUploaded",
+      "CreatedAt": "2026-03-14T12:31:14.3928698Z",
+      "Id": 1
+    },
+    {
+      "UserId": 3,
+      "Title": "Assignment Graded",
+      "Message": "Great news! Your assignment has been graded. You received: A",
+      "IsRead": true,
+      "Type": "GradeUploaded",
+      "CreatedAt": "2026-03-14T12:32:58.1468537Z",
+      "Id": 2
+    },
+    {
+      "UserId": 2,
+      "Title": "New Assignment",
+      "Message": "A new assignment \u00271233\u0027 has been posted. Due date: Dec 12, 2026.",
+      "IsRead": false,
+      "Type": "AssignmentDue",
+      "CreatedAt": "2026-03-14T12:45:53.0176725Z",
+      "Id": 3
+    },
+    {
+      "UserId": 3,
+      "Title": "New Assignment",
+      "Message": "A new assignment \u00271233\u0027 has been posted. Due date: Dec 12, 2026.",
+      "IsRead": true,
+      "Type": "AssignmentDue",
+      "CreatedAt": "2026-03-14T12:45:53.0177632Z",
+      "Id": 4
+    },
+    {
+      "UserId": 2,
+      "Title": "New Assignment",
+      "Message": "A new assignment \u0027SGDG\u0027 has been posted. Due date: Mar 26, 2026.",
+      "IsRead": false,
+      "Type": "AssignmentDue",
+      "CreatedAt": "2026-03-14T12:50:40.2792156Z",
+      "Id": 5
+    },
+    {
+      "UserId": 3,
+      "Title": "New Assignment",
+      "Message": "A new assignment \u0027SGDG\u0027 has been posted. Due date: Mar 26, 2026.",
+      "IsRead": true,
+      "Type": "AssignmentDue",
+      "CreatedAt": "2026-03-14T12:50:40.2794965Z",
+      "Id": 6
+    },
+    {
+      "UserId": 4,
+      "Title": "New Assignment Submission",
+      "Message": "Hitarth Doshi  has submitted their work for: SGDG",
+      "IsRead": true,
+      "Type": "SubmissionReceived",
+      "CreatedAt": "2026-03-14T12:51:00.2523217Z",
+      "Id": 7
+    }
+  ]
 }

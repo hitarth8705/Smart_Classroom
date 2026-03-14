@@ -42,6 +42,8 @@ namespace SmartClassroom.Infrastructure.Data
             if (typeof(T) == typeof(Announcement)) return _data.Announcements.Cast<T>().ToList();
             if (typeof(T) == typeof(Attendance)) return _data.Attendances.Cast<T>().ToList();
             if (typeof(T) == typeof(Submission)) return _data.Submissions.Cast<T>().ToList();
+            if (typeof(T) == typeof(Resource)) return _data.Resources.Cast<T>().ToList();
+            if (typeof(T) == typeof(Notification)) return _data.Notifications.Cast<T>().ToList();
             
             return new List<T>();
         }
@@ -55,6 +57,8 @@ namespace SmartClassroom.Infrastructure.Data
             else if (typeof(T) == typeof(Announcement)) _data.Announcements = collection.Cast<Announcement>().ToList();
             else if (typeof(T) == typeof(Attendance)) _data.Attendances = collection.Cast<Attendance>().ToList();
             else if (typeof(T) == typeof(Submission)) _data.Submissions = collection.Cast<Submission>().ToList();
+            else if (typeof(T) == typeof(Resource)) _data.Resources = collection.Cast<Resource>().ToList();
+            else if (typeof(T) == typeof(Notification)) _data.Notifications = collection.Cast<Notification>().ToList();
         }
 
         public class JsonData
@@ -66,6 +70,8 @@ namespace SmartClassroom.Infrastructure.Data
             public List<Announcement> Announcements { get; set; } = new();
             public List<Attendance> Attendances { get; set; } = new();
             public List<Submission> Submissions { get; set; } = new();
+            public List<Resource> Resources { get; set; } = new();
+            public List<Notification> Notifications { get; set; } = new();
         }
     }
 }

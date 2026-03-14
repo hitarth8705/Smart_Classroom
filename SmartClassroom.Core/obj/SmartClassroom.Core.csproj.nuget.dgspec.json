@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Dotnet-Indi\\SmartClassroomSystem\\SmartClassroom.Core\\SmartClassroom.Core.csproj": {}
+    "D:\\Smart_Classroom\\SmartClassroomSystem\\SmartClassroom.Core\\SmartClassroom.Core.csproj": {}
   },
   "projects": {
-    "D:\\Dotnet-Indi\\SmartClassroomSystem\\SmartClassroom.Core\\SmartClassroom.Core.csproj": {
+    "D:\\Smart_Classroom\\SmartClassroomSystem\\SmartClassroom.Core\\SmartClassroom.Core.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Dotnet-Indi\\SmartClassroomSystem\\SmartClassroom.Core\\SmartClassroom.Core.csproj",
+        "projectUniqueName": "D:\\Smart_Classroom\\SmartClassroomSystem\\SmartClassroom.Core\\SmartClassroom.Core.csproj",
         "projectName": "SmartClassroom.Core",
-        "projectPath": "D:\\Dotnet-Indi\\SmartClassroomSystem\\SmartClassroom.Core\\SmartClassroom.Core.csproj",
+        "projectPath": "D:\\Smart_Classroom\\SmartClassroomSystem\\SmartClassroom.Core\\SmartClassroom.Core.csproj",
         "packagesPath": "C:\\Users\\hitar\\.nuget\\packages\\",
-        "outputPath": "D:\\Dotnet-Indi\\SmartClassroomSystem\\SmartClassroom.Core\\obj\\",
+        "outputPath": "D:\\Smart_Classroom\\SmartClassroomSystem\\SmartClassroom.Core\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

@@ -1,12 +1,12 @@
 <div class="container">
   <div class="header">
     <h1>Attendance</h1>
-    <button *ngIf="userRole === 'Teacher'" class="btn btn-primary" (click)="markingMode = !markingMode">
-      {{markingMode ? 'Cancel' : 'Mark Attendance'}}
+    <button *ngIf="userRole() === 'Teacher'" class="btn btn-primary" (click)="markingMode.set(!markingMode())">
+      {{markingMode() ? 'Cancel' : 'Mark Attendance'}}
     </button>
   </div>
 
-  <div *ngIf="markingMode" class="glass-card table-section">
+  <div *ngIf="markingMode()" class="glass-card table-section">
     <div class="form-header">
       <h2>Mark Attendance for {{attendanceDate}}</h2>
       <input type="date" [(ngModel)]="attendanceDate">
@@ -20,7 +20,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let student of students">
+        <tr *ngFor="let student of students()">
           <td>{{student.fullName}}</td>
           <td>{{student.grade}}</td>
           <td>
@@ -36,16 +36,16 @@
     <button class="btn btn-primary mt-20" (click)="saveAttendance()">Save Attendance</button>
   </div>
 
-  <div class="history-section" *ngIf="!markingMode">
+  <div class="history-section" *ngIf="!markingMode()">
     <div class="glass-card">
       <h2>Attendance History</h2>
-      <p class="text-muted" *ngIf="userRole === 'Student'">Your attendance track record.</p>
+      <p class="text-muted" *ngIf="userRole() === 'Student'">Your attendance track record.</p>
       
       <div class="item-list">
-        <div class="item" *ngFor="let record of attendanceRecords">
+        <div class="item" *ngFor="let record of attendanceRecords()">
           <div class="item-content">
             <span class="date">
-              <strong *ngIf="userRole === 'Teacher'" style="margin-right: 10px;">{{record.studentName}}</strong>
+              <strong *ngIf="userRole() === 'Teacher'" style="margin-right: 10px;">{{record.studentName}}</strong>
               {{record.date | date}}
             </span>
             <span class="badge" [class.present]="record.isPresent" [class.absent]="!record.isPresent">
@@ -53,7 +53,7 @@
             </span>
           </div>
         </div>
-        <div *ngIf="attendanceRecords.length === 0" class="empty">No attendance records found.</div>
+        <div *ngIf="attendanceRecords().length === 0" class="empty">No attendance records found.</div>
       </div>
     </div>
   </div>

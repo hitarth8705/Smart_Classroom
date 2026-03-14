@@ -1,12 +1,12 @@
 <div class="container">
   <div class="header">
     <h1>Announcements</h1>
-    <button *ngIf="userRole === 'Teacher'" class="btn btn-primary" (click)="showForm = !showForm">
-      {{showForm ? 'Cancel' : 'Post Announcement'}}
+    <button *ngIf="userRole() === 'Teacher'" class="btn btn-primary" (click)="showForm.set(!showForm())">
+      {{showForm() ? 'Cancel' : 'Post Announcement'}}
     </button>
   </div>
 
-  <div *ngIf="showForm" class="glass-card form-section">
+  <div *ngIf="showForm()" class="glass-card form-section">
     <h2>New Announcement</h2>
     <form (ngSubmit)="postAnnouncement()">
       <div class="form-group">
@@ -22,7 +22,7 @@
   </div>
 
   <div class="announcements-list">
-    <div class="glass-card announcement-item" *ngFor="let item of announcements">
+    <div class="glass-card announcement-item" *ngFor="let item of announcements()">
       <h3>{{item.title}}</h3>
       <p>{{item.content}}</p>
       <div class="footer" style="display: flex; justify-content: space-between;">
@@ -30,6 +30,6 @@
         <span class="date">{{item.createdAt | date:'medium'}}</span>
       </div>
     </div>
-    <div *ngIf="announcements.length === 0" class="empty">No announcements yet.</div>
+    <div *ngIf="announcements().length === 0" class="empty">No announcements yet.</div>
   </div>
 </div>

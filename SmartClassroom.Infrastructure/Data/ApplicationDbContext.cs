@@ -16,6 +16,8 @@ namespace SmartClassroom.Infrastructure.Data
         public DbSet<Submission> Submissions { get; set; }
         public DbSet<Attendance> Attendance { get; set; }
         public DbSet<Announcement> Announcements { get; set; }
+        public DbSet<Resource> Resources { get; set; }
+        public DbSet<Notification> Notifications { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

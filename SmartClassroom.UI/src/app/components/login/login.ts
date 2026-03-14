@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth';
@@ -13,8 +13,8 @@ import { Router } from '@angular/router';
 })
 export class LoginComponent {
   model: any = { role: 'Student' };
-  registerMode = false;
-  errorMessage = '';
+  registerMode = signal<boolean>(false);
+  errorMessage = signal<string>('');
 
   constructor(private authService: AuthService, private router: Router) {
     this.authService.currentUser$.subscribe(user => {
@@ -23,30 +23,30 @@ export class LoginComponent {
   }
 
   login() {
-    this.errorMessage = '';
+    this.errorMessage.set('');
     this.authService.login(this.model).subscribe({
       next: () => this.router.navigateByUrl('/dashboard'),
       error: error => {
         console.log(error);
-        this.errorMessage = error.error || 'Login failed. Please check your credentials.';
+        this.errorMessage.set(error.error || 'Login failed. Please check your credentials.');
       }
     });
   }
 
   register() {
-    this.errorMessage = '';
+    this.errorMessage.set('');
     this.authService.register(this.model).subscribe({
       next: () => this.router.navigateByUrl('/dashboard'),
       error: error => {
         console.log(error);
-        this.errorMessage = error.error || 'Registration failed. Please try again.';
+        this.errorMessage.set(error.error || 'Registration failed. Please try again.');
       }
     });
   }
 
   toggleRegisterMode() {
-    this.registerMode = !this.registerMode;
+    this.registerMode.set(!this.registerMode());
     this.model = { role: 'Student' };
-    this.errorMessage = '';
+    this.errorMessage.set('');
   }
 }

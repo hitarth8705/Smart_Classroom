@@ -5,12 +5,14 @@
       <div class="avatar">{{user.fullName[0]}}</div>
       <div class="name">{{user.fullName}}</div>
       <div class="role text-muted">{{user.role}}</div>
+      <app-notification-bell></app-notification-bell>
     </div>
     <ul class="nav-links">
       <li><a routerLink="/dashboard" routerLinkActive="active">Dashboard</a></li>
       <li><a routerLink="/assignments" routerLinkActive="active">Assignments</a></li>
       <li><a routerLink="/announcements" routerLinkActive="active">Announcements</a></li>
       <li><a routerLink="/attendance" routerLinkActive="active">Attendance</a></li>
+      <li><a routerLink="/resources" routerLinkActive="active">Resources</a></li>
       <li *ngIf="user.role === 'Teacher'"><a routerLink="/students" routerLinkActive="active">Students</a></li>
     </ul>
     <button (click)="logout()" class="btn btn-logout">Logout</button>

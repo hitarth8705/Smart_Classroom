@@ -33,4 +33,27 @@ export interface Submission {
     assignmentId: number;
     content: string;
     studentName?: string;
+    grade?: string;
+    status?: string;
+    submittedAt?: string;
+}
+
+export interface Resource {
+    id?: number;
+    title: string;
+    description: string;
+    url: string;
+    type: string;
+    subject: string;
+    createdBy?: string;
+    createdAt?: string;
+}
+
+export interface Notification {
+  id?: number;
+  title: string;
+  message: string;
+  isRead: boolean;
+  type: string;
+  createdAt: string;
 }

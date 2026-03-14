@@ -9,3 +9,15 @@ D:\Dotnet-Indi\SmartClassroomSystem\SmartClassroom.Core\obj\Debug\net9.0\SmartCl
 D:\Dotnet-Indi\SmartClassroomSystem\SmartClassroom.Core\obj\Debug\net9.0\refint\SmartClassroom.Core.dll
 D:\Dotnet-Indi\SmartClassroomSystem\SmartClassroom.Core\obj\Debug\net9.0\SmartClassroom.Core.pdb
 D:\Dotnet-Indi\SmartClassroomSystem\SmartClassroom.Core\obj\Debug\net9.0\ref\SmartClassroom.Core.dll
+D:\Smart_Classroom\SmartClassroomSystem\SmartClassroom.Core\bin\Debug\net9.0\SmartClassroom.Core.deps.json
+D:\Smart_Classroom\SmartClassroomSystem\SmartClassroom.Core\bin\Debug\net9.0\SmartClassroom.Core.dll
+D:\Smart_Classroom\SmartClassroomSystem\SmartClassroom.Core\bin\Debug\net9.0\SmartClassroom.Core.pdb
+D:\Smart_Classroom\SmartClassroomSystem\SmartClassroom.Core\obj\Debug\net9.0\SmartClassroom.Core.GeneratedMSBuildEditorConfig.editorconfig
+D:\Smart_Classroom\SmartClassroomSystem\SmartClassroom.Core\obj\Debug\net9.0\SmartClassroom.Core.AssemblyInfoInputs.cache
+D:\Smart_Classroom\SmartClassroomSystem\SmartClassroom.Core\obj\Debug\net9.0\SmartClassroom.Core.AssemblyInfo.cs
+D:\Smart_Classroom\SmartClassroomSystem\SmartClassroom.Core\obj\Debug\net9.0\SmartClassroom.Core.csproj.CoreCompileInputs.cache
+D:\Smart_Classroom\SmartClassroomSystem\SmartClassroom.Core\obj\Debug\net9.0\SmartClassroom.Core.sourcelink.json
+D:\Smart_Classroom\SmartClassroomSystem\SmartClassroom.Core\obj\Debug\net9.0\SmartClassroom.Core.dll
+D:\Smart_Classroom\SmartClassroomSystem\SmartClassroom.Core\obj\Debug\net9.0\refint\SmartClassroom.Core.dll
+D:\Smart_Classroom\SmartClassroomSystem\SmartClassroom.Core\obj\Debug\net9.0\SmartClassroom.Core.pdb
+D:\Smart_Classroom\SmartClassroomSystem\SmartClassroom.Core\obj\Debug\net9.0\ref\SmartClassroom.Core.dll

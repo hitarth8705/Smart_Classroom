@@ -1,12 +1,12 @@
 <div class="container">
   <div class="header">
     <h1>Assignments</h1>
-    <button *ngIf="userRole === 'Teacher'" class="btn btn-primary" (click)="showCreateForm = !showCreateForm">
-      {{showCreateForm ? 'Cancel' : 'Create Assignment'}}
+    <button *ngIf="userRole() === 'Teacher'" class="btn btn-primary" (click)="showCreateForm.set(!showCreateForm())">
+      {{showCreateForm() ? 'Cancel' : 'Create Assignment'}}
     </button>
   </div>
 
-  <div *ngIf="showCreateForm" class="glass-card form-section">
+  <div *ngIf="showCreateForm()" class="glass-card form-section">
     <h2>New Assignment</h2>
     <form (ngSubmit)="createAssignment()">
       <div class="form-group">
@@ -25,10 +25,23 @@
     </form>
   </div>
 
+  <div *ngIf="userRole() === 'Student'" class="tabs" style="margin-bottom: 20px; display: flex; gap: 10px;">
+    <button class="btn" [class.btn-primary]="activeTab() === 'Pending'" [class.btn-outline]="activeTab() !== 'Pending'" (click)="activeTab.set('Pending')">Pending</button>
+    <button class="btn" [class.btn-primary]="activeTab() === 'Completed'" [class.btn-outline]="activeTab() !== 'Completed'" (click)="activeTab.set('Completed')">Completed</button>
+  </div>
+
   <div class="assignments-grid">
-    <div class="glass-card" *ngFor="let item of assignments" (click)="selectAssignment(item)">
+    <div class="glass-card" *ngFor="let item of getFilteredAssignments()" (click)="selectAssignment(item)">
       <div class="card-content">
-        <h3>{{item.title}}</h3>
+        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+          <h3>{{item.title}}</h3>
+          <span *ngIf="getSubmissionForAssignment(item.id!) as sub" class="status-badge" 
+                [style.background]="sub.status === 'Graded' ? '#d1fae5' : '#e0e7ff'"
+                [style.color]="sub.status === 'Graded' ? '#065f46' : '#3730a3'"
+                style="padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600;">
+            {{sub.status === 'Graded' ? 'Grade: ' + sub.grade : 'Submitted'}}
+          </span>
+        </div>
         <p>{{item.description | slice:0:150}}...</p>
         <div class="footer">
           <span class="due">Due: {{item.dueDate | date:'medium'}}</span>
@@ -38,31 +51,58 @@
   </div>
 
   <!-- Selected Assignment Overlay -->
-  <div class="overlay" *ngIf="selectedAssignment" (click)="selectedAssignment = null">
+  <div class="overlay" *ngIf="selectedAssignment()" (click)="selectedAssignment.set(null)">
     <div class="glass-card modal" (click)="$event.stopPropagation()">
       <div class="modal-header">
-        <h2>{{selectedAssignment.title}}</h2>
-        <button class="btn-close" (click)="selectedAssignment = null">&times;</button>
+        <h2>{{selectedAssignment()?.title}}</h2>
+        <button class="btn-close" (click)="selectedAssignment.set(null)">&times;</button>
       </div>
-      <div class="modal-body">
-        <p class="desc">{{selectedAssignment.description}}</p>
-        <p class="meta">Due: {{selectedAssignment.dueDate | date:'medium'}}</p>
+      <div class="modal-body" *ngIf="selectedAssignment() as selected">
+        <p class="desc">{{selected.description}}</p>
+        <p class="meta">Due: {{selected.dueDate | date:'medium'}}</p>
 
         <hr>
 
-        <div *ngIf="userRole === 'Student'" class="submission-form">
+        <div *ngIf="userRole() === 'Student'" class="submission-form">
           <h3>Submit your work</h3>
-          <textarea [(ngModel)]="submissionContent" placeholder="Paste your assignment link or content here..." rows="6"></textarea>
-          <button class="btn btn-primary" (click)="submitAssignment()">Submit Now</button>
+          <div class="form-group">
+            <label>Upload File (PDF/Image)</label>
+            <input type="file" (change)="onFileSelected($event)" class="file-input" style="margin-bottom: 10px;">
+          </div>
+          <div class="form-group">
+            <label>OR Paste Link/Notes</label>
+            <textarea [(ngModel)]="submissionContent" [ngModelOptions]="{standalone: true}" (ngModelChange)="submissionContent.set($event)" [disabled]="selectedFile !== null" placeholder="Paste your link here..." rows="4"></textarea>
+          </div>
+          <button class="btn btn-primary" (click)="submitAssignment()" [disabled]="isUploading()">
+            {{ isUploading() ? 'Uploading...' : 'Submit Now' }}
+          </button>
         </div>
 
-        <div *ngIf="userRole === 'Teacher'" class="submissions-list">
-          <h3>Submissions ({{submissions.length}})</h3>
-          <div class="submission-item" *ngFor="let sub of submissions" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1);">
-            <p><strong>{{sub.studentName}}</strong> submitted:</p>
-            <p class="text-muted" style="margin-top: 5px;">{{sub.content}}</p>
+        <div *ngIf="userRole() === 'Teacher'" class="submissions-list">
+          <h3>Submissions ({{submissions().length}})</h3>
+          <div class="submission-item glass-card" *ngFor="let sub of submissions()" style="margin-bottom: 1rem; padding: 1rem;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+              <div style="flex-grow: 1; min-width: 0; margin-right: 15px;">
+                <p><strong>{{sub.studentName}}</strong></p>
+                <div class="submission-content" style="margin-top: 8px;">
+                  <a *ngIf="sub.content.startsWith('http')" [href]="sub.content" target="_blank" class="file-link">
+                    View Attachment 📎
+                  </a>
+                  <p *ngIf="!sub.content.startsWith('http')" class="text-muted">{{sub.content}}</p>
+                </div>
+                <p class="meta" style="font-size: 0.8rem; margin-top: 8px; opacity: 0.7;">Submitted: {{sub.submittedAt | date:'short'}}</p>
+              </div>
+              <div class="grading-form" style="display: flex; gap: 8px; align-items: center; background: rgba(0,0,0,0.03); padding: 8px; border-radius: 8px;">
+                <input type="text" #gradeInput [value]="sub.grade || ''" placeholder="Grade" 
+                       style="width: 70px; padding: 6px; border-radius: 6px; background: white; color: #333; border: 1px solid #ddd; font-weight: 600; text-align: center;">
+                <button class="btn btn-primary btn-sm" (click)="gradeSubmission(sub.id!, gradeInput.value)">Save</button>
+              </div>
+            </div>
+            <div *ngIf="sub.grade" style="margin-top: 10px; color: #fed330; font-weight: bold;">
+              Current Grade: {{sub.grade}} ({{sub.status}})
+            </div>
           </div>
-          <p *ngIf="submissions.length === 0" class="empty">No submissions yet.</p>
+          <p *ngIf="submissions().length === 0" class="empty">No submissions yet.</p>
         </div>
       </div>
     </div>
